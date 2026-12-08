@@ -1,0 +1,28 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+node_modules/
+theme/node_modules/
+vendor/
+
+# Logs & dumps
+*.log
+*.sql
+*.sql.gz
+*.dump
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local extracted duplicate & release artifacts
+fresh-consultant-agent-native-admin/
+release/
+*.zip
