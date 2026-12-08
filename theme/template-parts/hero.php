@@ -10,7 +10,7 @@ if (! defined('ABSPATH')) {
 	exit;
 }
 ?>
-<section class="relative flex min-h-[420px] items-end overflow-hidden bg-[#0A1D37] pt-28 pb-14 sm:min-h-[480px] sm:pb-18 lg:min-h-[520px] lg:pb-20">
+<section class="relative flex min-h-[420px] items-center overflow-hidden bg-[#0A1D37] pt-24 pb-12 sm:min-h-[480px] sm:pt-28 sm:pb-14 lg:min-h-[520px]">
 	<img
 		src="<?php echo esc_url(FRESH_THEME_URI . '/assets/images/bg-objek.png'); ?>"
 		alt=""
