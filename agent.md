@@ -124,7 +124,11 @@ volumes:
 ```
 
 - `.env.example` lists `DB_PASSWORD` and `DB_ROOT_PASSWORD` placeholders. Keep actual `.env` out of Git.
-- `docker compose up -d`; WordPress: `http://localhost:8080`; admin: `/wp-admin/`; Adminer: `http://localhost:8081`, server `mysql`.
+- `docker compose up -d`; WordPress: `http://localhost:8080`; login admin: `http://localhost:8080/wp-login.php` (atau `http://localhost:8080/wp-admin/`); Adminer: `http://localhost:8081`, server `mysql`.
+- Rute halaman admin (`fresh-core`):
+  - Daftar Pelatihan: `/wp-admin/edit.php?post_type=training`
+  - Jadwal Pelatihan: `/wp-admin/edit.php?post_type=training&page=fresh-schedules`
+  - Pendaftaran Pelatihan: `/wp-admin/edit.php?post_type=training&page=fresh-registrations`
 - MySQL uses internal port 3306; no public database port required. Preserve named volumes; never run `docker compose down -v` without explicit approval.
 - Document WordPress installation, theme/plugin activation, permalink setup and creating the registration page. Provide repeatable demo seeding (e.g. WP-CLI script with documented invocation); do not seed on every request.
 - Configure Vite production manifest and WordPress asset enqueue using correct theme URLs, including generated CSS. Support local development with Vite or watch builds; if using HMR configure browser-accessible dev server URLs. Production must work without a running Node/Vite server. Disable debug outside local development.
