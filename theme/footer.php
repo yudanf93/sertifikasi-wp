@@ -51,16 +51,16 @@ $pendaftaran = fresh_get_registration_url();
 									src="<?php echo esc_url(FRESH_THEME_URI . '/assets/images/badge-iso-9001.png'); ?>"
 									alt="ISO 9001:2015"
 									class="h-full w-full object-contain"
-									width="32"
-									height="32">
+									width="28"
+									height="28">
 							</div>
 							<div class="flex h-11 w-11 items-center justify-center rounded-full bg-white p-1.5">
 								<img
 									src="<?php echo esc_url(FRESH_THEME_URI . '/assets/images/badge-iso-45001.png'); ?>"
 									alt="ISO 45001:2018"
 									class="h-full w-full object-contain"
-									width="32"
-									height="32">
+									width="28"
+									height="28">
 							</div>
 						</div>
 					</div>
