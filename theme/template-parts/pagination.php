@@ -1,8 +1,12 @@
 <?php
 /**
- * Independent section pagination template part.
+ * Reusable circular pagination component.
  *
- * Expects $args['current_page'], $args['total_pages'], $args['param_name'], $args['base_params'].
+ * Expected $args:
+ * - current_page (int)
+ * - total_pages (int)
+ * - page_param (string) Query parameter name (e.g. 'cert_page' or 'non_cert_page')
+ * - section_anchor (string) Optional fragment id (e.g. '#sertifikasi')
  *
  * @package Fresh
  */
@@ -11,28 +15,33 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$current_page = max( 1, (int) ( $args['current_page'] ?? 1 ) );
-$total_pages  = max( 1, (int) ( $args['total_pages'] ?? 1 ) );
-$param_name   = (string) ( $args['param_name'] ?? 'paged' );
-$base_params  = is_array( $args['base_params'] ?? null ) ? $args['base_params'] : array();
-$archive_url  = fresh_get_archive_url();
+$current_page   = max( 1, (int) ( $args['current_page'] ?? 1 ) );
+$total_pages    = max( 1, (int) ( $args['total_pages'] ?? 1 ) );
+$page_param     = sanitize_key( (string) ( $args['page_param'] ?? 'paged' ) );
+$section_anchor = (string) ( $args['section_anchor'] ?? '' );
 
 if ( $total_pages <= 1 ) {
 	return;
 }
 
-$build_url = static function ( int $page ) use ( $archive_url, $base_params, $param_name ): string {
-	$params               = $base_params;
-	$params[ $param_name ] = $page;
-	return add_query_arg( $params, $archive_url );
+$build_url = static function ( int $page ) use ( $page_param, $section_anchor ): string {
+	$params = array();
+	foreach ( $_GET as $k => $v ) {
+		$clean_k = sanitize_key( (string) $k );
+		if ( '' !== $clean_k && is_scalar( $v ) ) {
+			$params[ $clean_k ] = sanitize_text_field( wp_unslash( (string) $v ) );
+		}
+	}
+	$params[ $page_param ] = $page;
+	return add_query_arg( $params, fresh_get_archive_url() ) . $section_anchor;
 };
 ?>
-<nav class="mt-10 flex items-center justify-center gap-2" aria-label="<?php echo esc_attr( 'Navigasi halaman ' . $param_name ); ?>">
+<nav class="mt-10 flex items-center justify-center gap-2" aria-label="<?php esc_attr_e( 'Navigasi Halaman', 'fresh' ); ?>">
 	<?php if ( $current_page > 1 ) : ?>
 		<a
 			href="<?php echo esc_url( $build_url( $current_page - 1 ) ); ?>"
+			class="flex h-9 w-9 items-center justify-center rounded-full bg-[#164A93] text-white transition-colors hover:bg-[#113A75]"
 			aria-label="<?php esc_attr_e( 'Halaman sebelumnya', 'fresh' ); ?>"
-			class="flex h-9 w-9 items-center justify-center rounded-full bg-fresh-blue text-white transition-colors hover:bg-fresh-blue-dark"
 		>
 			<i data-lucide="chevron-left" class="h-4 w-4" aria-hidden="true"></i>
 		</a>
@@ -42,20 +51,20 @@ $build_url = static function ( int $page ) use ( $archive_url, $base_params, $pa
 		</span>
 	<?php endif; ?>
 
-	<?php for ( $p = 1; $p <= $total_pages; $p++ ) : ?>
-		<?php if ( $p === $current_page ) : ?>
+	<?php for ( $i = 1; $i <= $total_pages; $i++ ) : ?>
+		<?php if ( $i === $current_page ) : ?>
 			<span
 				aria-current="page"
-				class="flex h-9 w-9 items-center justify-center rounded-full bg-fresh-blue text-sm font-semibold text-white shadow-sm"
+				class="flex h-9 w-9 items-center justify-center rounded-full bg-[#164A93] text-xs font-bold text-white shadow-sm"
 			>
-				<?php echo (int) $p; ?>
+				<?php echo (int) $i; ?>
 			</span>
 		<?php else : ?>
 			<a
-				href="<?php echo esc_url( $build_url( $p ) ); ?>"
-				class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-sm font-medium text-slate-700 transition-colors hover:border-fresh-blue hover:text-fresh-blue"
+				href="<?php echo esc_url( $build_url( $i ) ); ?>"
+				class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-xs font-medium text-slate-600 transition-colors hover:border-[#164A93] hover:text-[#164A93]"
 			>
-				<?php echo (int) $p; ?>
+				<?php echo (int) $i; ?>
 			</a>
 		<?php endif; ?>
 	<?php endfor; ?>
@@ -63,8 +72,8 @@ $build_url = static function ( int $page ) use ( $archive_url, $base_params, $pa
 	<?php if ( $current_page < $total_pages ) : ?>
 		<a
 			href="<?php echo esc_url( $build_url( $current_page + 1 ) ); ?>"
+			class="flex h-9 w-9 items-center justify-center rounded-full bg-[#164A93] text-white transition-colors hover:bg-[#113A75]"
 			aria-label="<?php esc_attr_e( 'Halaman berikutnya', 'fresh' ); ?>"
-			class="flex h-9 w-9 items-center justify-center rounded-full bg-fresh-blue text-white transition-colors hover:bg-fresh-blue-dark"
 		>
 			<i data-lucide="chevron-right" class="h-4 w-4" aria-hidden="true"></i>
 		</a>

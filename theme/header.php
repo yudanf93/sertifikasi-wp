@@ -1,6 +1,6 @@
 <?php
 /**
- * Theme header template.
+ * Shared site header.
  *
  * @package Fresh
  */
@@ -9,138 +9,118 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$is_archive_hero = is_post_type_archive( 'training' );
-$nav_items       = fresh_get_primary_nav_items();
-$reg_url         = fresh_get_registration_url();
-$archive_url     = fresh_get_archive_url();
+$is_hero_header = is_post_type_archive( 'training' ) || is_tax( array( 'training_category', 'training_delivery', 'training_certification', 'training_location' ) );
+$nav_items      = fresh_get_default_nav_items();
+$archive_url    = fresh_get_archive_url();
+$pendaftaran    = fresh_get_pendaftaran_url();
 ?>
-<!doctype html>
+<!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<?php wp_head(); ?>
 </head>
-<body <?php body_class( 'bg-fresh-canvas text-fresh-ink antialiased' ); ?>>
+<body <?php body_class( 'bg-[#F3F5F8] text-[#1E293B] antialiased' ); ?> x-data="{ mobileMenuOpen: false }" @keydown.escape.window="mobileMenuOpen = false">
 <?php wp_body_open(); ?>
 
-<header
-	x-data="{ mobileOpen: false, searchOpen: false }"
-	class="<?php echo $is_archive_hero ? 'absolute inset-x-0 top-0 z-40 text-white' : 'relative z-40 bg-fresh-canvas text-slate-800 border-b border-slate-200/70'; ?>"
->
-	<div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="flex items-center gap-2 shrink-0" aria-label="Fresh Consultant Beranda">
+<a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#164A93] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">
+	<?php esc_html_e( 'Lewati ke konten utama', 'fresh' ); ?>
+</a>
+
+<header class="<?php echo $is_hero_header ? 'absolute inset-x-0 top-0 z-40 text-white' : 'relative z-40 border-b border-slate-200/70 bg-[#F3F5F8] text-[#0A1D37]'; ?>">
+	<div class="mx-auto flex h-20 max-w-[1200px] items-center justify-between px-4 sm:px-6 lg:px-8">
+		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#164A93] rounded-md" aria-label="<?php esc_attr_e( 'Fresh Consultant Beranda', 'fresh' ); ?>">
 			<img
-				src="<?php echo esc_url( FRESH_THEME_URI . '/assets/images/' . ( $is_archive_hero ? 'logo-white.svg' : 'logo-dark.svg' ) ); ?>"
+				src="<?php echo esc_url( FRESH_THEME_URI . '/assets/images/' . ( $is_hero_header ? 'logo-white.svg' : 'logo-dark.svg' ) ); ?>"
 				alt="Fresh Consultant"
 				class="h-10 w-auto"
-				width="160"
+				width="150"
 				height="40"
 			>
 		</a>
 
-		<!-- Desktop Navigation -->
-		<nav class="hidden lg:flex items-center gap-7 text-sm font-medium" aria-label="Navigasi Utama">
-			<?php foreach ( $nav_items as $item ) : ?>
-				<a
-					href="<?php echo esc_url( $item['url'] ); ?>"
-					class="inline-flex items-center gap-1 transition-colors <?php echo $is_archive_hero ? 'text-white/90 hover:text-white' : 'text-slate-700 hover:text-fresh-blue'; ?>"
-				>
-					<span><?php echo esc_html( $item['label'] ); ?></span>
-					<?php if ( ! empty( $item['has_children'] ) ) : ?>
-						<i data-lucide="chevron-down" class="h-3.5 w-3.5" aria-hidden="true"></i>
-					<?php endif; ?>
-				</a>
-			<?php endforeach; ?>
+		<nav class="hidden lg:flex items-center gap-7" aria-label="<?php esc_attr_e( 'Navigasi Utama', 'fresh' ); ?>">
+			<?php if ( has_nav_menu( 'primary' ) ) : ?>
+				<?php
+				wp_nav_menu(
+					array(
+						'theme_location' => 'primary',
+						'container'      => false,
+						'menu_class'     => 'flex items-center gap-7 text-sm font-medium',
+						'fallback_cb'    => false,
+					)
+				);
+				?>
+			<?php else : ?>
+				<?php foreach ( $nav_items as $item ) : ?>
+					<a
+						href="<?php echo esc_url( $item['url'] ); ?>"
+						class="inline-flex items-center gap-1 text-sm font-medium transition-colors <?php echo ! empty( $item['is_current'] ) ? ( $is_hero_header ? 'text-white font-semibold' : 'text-[#164A93] font-semibold' ) : ( $is_hero_header ? 'text-white/90 hover:text-white' : 'text-[#0A1D37]/80 hover:text-[#164A93]' ); ?>"
+					>
+						<span><?php echo esc_html( $item['label'] ); ?></span>
+						<?php if ( ! empty( $item['has_children'] ) ) : ?>
+							<i data-lucide="chevron-down" class="h-3.5 w-3.5" aria-hidden="true"></i>
+						<?php endif; ?>
+					</a>
+				<?php endforeach; ?>
+			<?php endif; ?>
 		</nav>
 
-		<!-- Desktop Actions -->
-		<div class="hidden lg:flex items-center gap-3">
-			<button
-				type="button"
-				@click="searchOpen = !searchOpen"
-				:aria-expanded="searchOpen.toString()"
-				aria-label="Cari pelatihan"
-				class="flex h-10 w-10 items-center justify-center rounded-full border transition-colors <?php echo $is_archive_hero ? 'border-white/25 bg-white/10 text-white hover:bg-white/20' : 'border-slate-200 bg-white text-slate-700 hover:border-fresh-blue hover:text-fresh-blue'; ?>"
+		<div class="flex items-center gap-3">
+			<a
+				href="<?php echo esc_url( $is_hero_header ? '#catalog-search' : $archive_url ); ?>"
+				class="inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors <?php echo $is_hero_header ? 'border-white/25 bg-white/10 text-white hover:bg-white/20' : 'border-slate-200 bg-white text-[#0A1D37] hover:bg-slate-50'; ?>"
+				aria-label="<?php esc_attr_e( 'Cari Pelatihan', 'fresh' ); ?>"
 			>
 				<i data-lucide="search" class="h-4 w-4" aria-hidden="true"></i>
-			</button>
+			</a>
 
 			<a
-				href="<?php echo esc_url( $reg_url ); ?>"
-				class="inline-flex items-center justify-center rounded-full bg-fresh-blue px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-fresh-blue-dark"
+				href="<?php echo esc_url( $pendaftaran ); ?>"
+				class="hidden sm:inline-flex items-center justify-center rounded-full bg-[#164A93] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#113A75] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
 			>
 				<?php esc_html_e( 'Hubungi Kami', 'fresh' ); ?>
 			</a>
-		</div>
 
-		<!-- Mobile Menu Button -->
-		<div class="flex items-center gap-2 lg:hidden">
 			<button
 				type="button"
-				@click="searchOpen = !searchOpen"
-				aria-label="Cari pelatihan"
-				class="flex h-10 w-10 items-center justify-center rounded-full border <?php echo $is_archive_hero ? 'border-white/25 bg-white/10 text-white' : 'border-slate-200 bg-white text-slate-700'; ?>"
+				@click="mobileMenuOpen = !mobileMenuOpen"
+				:aria-expanded="mobileMenuOpen.toString()"
+				aria-controls="mobile-nav-drawer"
+				aria-label="<?php esc_attr_e( 'Buka atau tutup menu navigasi', 'fresh' ); ?>"
+				class="inline-flex h-10 w-10 items-center justify-center rounded-full border lg:hidden <?php echo $is_hero_header ? 'border-white/25 bg-white/10 text-white' : 'border-slate-200 bg-white text-[#0A1D37]'; ?>"
 			>
-				<i data-lucide="search" class="h-4 w-4" aria-hidden="true"></i>
-			</button>
-			<button
-				type="button"
-				@click="mobileOpen = !mobileOpen"
-				:aria-expanded="mobileOpen.toString()"
-				aria-label="Buka menu navigasi"
-				class="flex h-10 w-10 items-center justify-center rounded-full border <?php echo $is_archive_hero ? 'border-white/25 bg-white/10 text-white' : 'border-slate-200 bg-white text-slate-700'; ?>"
-			>
-				<i data-lucide="menu" x-show="!mobileOpen" class="h-5 w-5" aria-hidden="true"></i>
-				<i data-lucide="x" x-show="mobileOpen" x-cloak class="h-5 w-5" aria-hidden="true"></i>
+				<i x-show="!mobileMenuOpen" data-lucide="menu" class="h-5 w-5" aria-hidden="true"></i>
+				<i x-show="mobileMenuOpen" x-cloak data-lucide="x" class="h-5 w-5" aria-hidden="true"></i>
 			</button>
 		</div>
-	</div>
-
-	<!-- Quick Search Drawer -->
-	<div
-		x-show="searchOpen"
-		x-cloak
-		@click.outside="searchOpen = false"
-		class="border-t border-slate-200/20 bg-white px-4 py-3 text-slate-800 shadow-md"
-	>
-		<form action="<?php echo esc_url( $archive_url ); ?>" method="get" class="mx-auto flex max-w-3xl items-center gap-2">
-			<input
-				type="search"
-				name="q"
-				placeholder="Cari pelatihan atau kompetensi..."
-				class="w-full rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm text-slate-800 focus:border-fresh-blue focus:outline-none"
-			>
-			<button type="submit" class="shrink-0 rounded-full bg-fresh-blue px-5 py-2 text-sm font-semibold text-white hover:bg-fresh-blue-dark">
-				Cari
-			</button>
-		</form>
 	</div>
 
 	<!-- Mobile Navigation Drawer -->
 	<div
-		x-show="mobileOpen"
+		id="mobile-nav-drawer"
+		x-show="mobileMenuOpen"
 		x-cloak
-		class="lg:hidden bg-white text-slate-800 border-t border-slate-200 shadow-lg"
+		x-transition
+		class="border-t border-slate-200 bg-white px-4 py-4 text-[#0A1D37] shadow-lg lg:hidden"
 	>
-		<nav class="mx-auto max-w-7xl space-y-1 px-4 py-4" aria-label="Navigasi Mobile">
+		<nav class="flex flex-col gap-2" aria-label="<?php esc_attr_e( 'Navigasi Mobile', 'fresh' ); ?>">
 			<?php foreach ( $nav_items as $item ) : ?>
 				<a
 					href="<?php echo esc_url( $item['url'] ); ?>"
-					@click="mobileOpen = false"
-					class="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-fresh-blue"
+					@click="mobileMenuOpen = false"
+					class="rounded-lg px-3 py-2 text-sm font-medium hover:bg-slate-100 <?php echo ! empty( $item['is_current'] ) ? 'bg-slate-100 text-[#164A93] font-semibold' : ''; ?>"
 				>
 					<?php echo esc_html( $item['label'] ); ?>
 				</a>
 			<?php endforeach; ?>
-			<div class="pt-2">
-				<a
-					href="<?php echo esc_url( $reg_url ); ?>"
-					class="block w-full rounded-full bg-fresh-blue px-5 py-2.5 text-center text-sm font-semibold text-white hover:bg-fresh-blue-dark"
-				>
-					<?php esc_html_e( 'Hubungi Kami', 'fresh' ); ?>
-				</a>
-			</div>
+			<a
+				href="<?php echo esc_url( $pendaftaran ); ?>"
+				class="mt-2 inline-flex items-center justify-center rounded-full bg-[#164A93] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#113A75]"
+			>
+				<?php esc_html_e( 'Hubungi Kami', 'fresh' ); ?>
+			</a>
 		</nav>
 	</div>
 </header>
