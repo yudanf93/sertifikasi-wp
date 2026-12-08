@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="400" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0ECFF"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" rx="24" fill="url(#cardBg)"/>
+  <circle cx="200" cy="175" r="84" fill="#164A93" opacity="0.1"/>
+  <!-- Hard hat / safety icon -->
+  <path d="M126 205c0-42 33-74 74-74s74 32 74 74v10H126v-10z" fill="#F59E0B"/>
+  <rect x="114" y="212" width="172" height="16" rx="8" fill="#D97706"/>
+  <rect x="188" y="124" width="24" height="58" rx="6" fill="#FBBF24"/>
+  <!-- Shield check -->
+  <circle cx="274" cy="256" r="34" fill="#164A93"/>
+  <path d="M259 256l10 10 20-20" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="200" y="325" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="18" fill="#0A1D37">K3 &amp; Sertifikasi</text>
+  <text x="200" y="350" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="500" font-size="13" fill="#475569">Fresh Consultant</text>
+</svg>

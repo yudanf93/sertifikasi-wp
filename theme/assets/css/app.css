@@ -1,0 +1,59 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --color-fresh-navy: #0A1D37;
+  --color-fresh-blue: #164A93;
+  --color-fresh-blue-dark: #113A75;
+  --color-fresh-blue-light: #2563EB;
+  --color-fresh-slate: #DCE3EE;
+  --color-fresh-canvas: #F3F5F8;
+  --color-fresh-ink: #1E293B;
+  --color-fresh-muted: #64748B;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-fresh-ink);
+    background-color: var(--color-fresh-canvas);
+    scroll-behavior: auto;
+  }
+
+  body {
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+[x-cloak] {
+  display: none !important;
+}
+
+/* Word reveal mask for GSAP SplitText */
+.fresh-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.fresh-word-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Sticky section nav offset */
+.fresh-section-anchor {
+  scroll-margin-top: 96px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fresh-word-inner,
+  [data-card-reveal],
+  [data-card-hover] {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}
