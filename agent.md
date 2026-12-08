@@ -125,6 +125,7 @@ volumes:
 
 - `.env.example` lists `DB_PASSWORD` and `DB_ROOT_PASSWORD` placeholders. Keep actual `.env` out of Git.
 - `docker compose up -d`; WordPress: `http://localhost:8080`; login admin: `http://localhost:8080/wp-login.php` (atau `http://localhost:8080/wp-admin/`); Adminer: `http://localhost:8081`, server `mysql`.
+- Kredensial admin dev lokal: username `admin`, password `admin12345` (ubah pada environment produksi).
 - Rute halaman admin (`fresh-core`):
   - Daftar Pelatihan: `/wp-admin/edit.php?post_type=training`
   - Jadwal Pelatihan: `/wp-admin/edit.php?post_type=training&page=fresh-schedules`
