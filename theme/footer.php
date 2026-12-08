@@ -20,9 +20,9 @@ $pendaftaran = fresh_get_registration_url();
 			<div class="md:col-span-6">
 				<a href="<?php echo esc_url(home_url('/')); ?>" class="inline-block mb-5">
 					<img
-						src="<?php echo esc_url(FRESH_THEME_URI . '/assets/images/logo.svg'); ?>"
+						src="<?php echo esc_url(FRESH_THEME_URI . '/assets/images/logo-white.svg'); ?>"
 						alt="Fresh Consultant"
-						class="h-10 w-auto brightness-0 invert"
+						class="h-10 w-auto"
 						width="150"
 						height="40">
 				</a>

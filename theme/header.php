@@ -57,13 +57,30 @@ $pendaftaran    = fresh_get_registration_url();
 <header class="<?php echo $is_hero_header ? 'absolute inset-x-0 top-0 z-40 text-white' : 'relative z-40 border-b border-slate-200/70 bg-[#F3F5F8] text-[#0A1D37] dark:border-slate-800 dark:bg-[#0B1528] dark:text-slate-100'; ?>">
 	<div class="mx-auto flex h-20 max-w-[1200px] items-center justify-between px-4 sm:px-6 lg:px-8">
 		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#164A93] rounded-md" aria-label="<?php esc_attr_e( 'Fresh Consultant Beranda', 'fresh' ); ?>">
-			<img
-				src="<?php echo esc_url( FRESH_THEME_URI . '/assets/images/logo.svg' ); ?>"
-				alt="Fresh Consultant"
-				class="h-10 w-auto <?php echo $is_hero_header ? 'brightness-0 invert' : 'dark:brightness-0 dark:invert'; ?>"
-				width="150"
-				height="40"
-			>
+			<?php if ( $is_hero_header ) : ?>
+				<img
+					src="<?php echo esc_url( FRESH_THEME_URI . '/assets/images/logo-white.svg' ); ?>"
+					alt="Fresh Consultant"
+					class="h-10 w-auto"
+					width="150"
+					height="40"
+				>
+			<?php else : ?>
+				<img
+					src="<?php echo esc_url( FRESH_THEME_URI . '/assets/images/logo-dark.svg' ); ?>"
+					alt="Fresh Consultant"
+					class="h-10 w-auto dark:hidden"
+					width="150"
+					height="40"
+				>
+				<img
+					src="<?php echo esc_url( FRESH_THEME_URI . '/assets/images/logo-white.svg' ); ?>"
+					alt="Fresh Consultant"
+					class="hidden h-10 w-auto dark:block"
+					width="150"
+					height="40"
+				>
+			<?php endif; ?>
 		</a>
 
 		<nav class="hidden lg:flex items-center gap-7" aria-label="<?php esc_attr_e( 'Navigasi Utama', 'fresh' ); ?>">
