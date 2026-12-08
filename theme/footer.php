@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $archive_url = fresh_get_archive_url();
-$pendaftaran = fresh_get_pendaftaran_url();
+$pendaftaran = fresh_get_registration_url();
 ?>
 <footer class="bg-[#0A1D37] text-white">
 	<div class="mx-auto max-w-[1200px] px-4 pt-14 pb-8 sm:px-6 lg:px-8">

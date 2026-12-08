@@ -10,9 +10,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $is_hero_header = is_post_type_archive( 'training' ) || is_tax( array( 'training_category', 'training_delivery', 'training_certification', 'training_location' ) );
-$nav_items      = fresh_get_default_nav_items();
+$nav_items      = fresh_get_primary_nav_items();
 $archive_url    = fresh_get_archive_url();
-$pendaftaran    = fresh_get_pendaftaran_url();
+$pendaftaran    = fresh_get_registration_url();
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
