@@ -13,6 +13,8 @@ import {
   Menu,
   X,
   Check,
+  Sun,
+  Moon,
 } from 'lucide';
 
 export function initIcons() {
@@ -31,6 +33,8 @@ export function initIcons() {
       Menu,
       X,
       Check,
+      Sun,
+      Moon,
     },
   });
 }

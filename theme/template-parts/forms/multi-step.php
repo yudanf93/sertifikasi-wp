@@ -31,7 +31,7 @@ $all_trainings = get_posts(
 );
 ?>
 <div
-	class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm"
+	class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm dark:border-slate-800 dark:bg-[#0F1E36]"
 	x-data="multiStepRegistration({
 		trainingId: <?php echo (int) $preselected_id; ?>,
 		trainingTitle: '<?php echo esc_js( $preselected_title ); ?>'
@@ -60,20 +60,20 @@ $all_trainings = get_posts(
 
 		<!-- Right Multi-Step Form -->
 		<div class="p-6 sm:p-10 lg:col-span-8">
-			<h2 class="mb-5 text-xl font-bold text-[#0A1D37] sm:text-2xl">
+			<h2 class="mb-5 text-xl font-bold text-[#0A1D37] sm:text-2xl dark:text-white">
 				<?php esc_html_e( 'Daftarkan kebutuhan pelatihan Anda', 'fresh' ); ?>
 			</h2>
 
 			<!-- 3-Segment Progress Indicator -->
 			<div class="mb-2 grid grid-cols-3 gap-2" role="progressbar" :aria-valuenow="step" aria-valuemin="1" aria-valuemax="3">
-				<div class="h-1.5 rounded-full transition-colors" :class="step >= 1 ? 'bg-emerald-500' : 'bg-slate-200'"></div>
-				<div class="h-1.5 rounded-full transition-colors" :class="step >= 2 ? 'bg-emerald-500' : 'bg-slate-200'"></div>
-				<div class="h-1.5 rounded-full transition-colors" :class="step >= 3 ? 'bg-emerald-500' : 'bg-slate-200'"></div>
+				<div class="h-1.5 rounded-full transition-colors" :class="step >= 1 ? 'bg-emerald-500' : 'bg-slate-200 dark:bg-slate-700'"></div>
+				<div class="h-1.5 rounded-full transition-colors" :class="step >= 2 ? 'bg-emerald-500' : 'bg-slate-200 dark:bg-slate-700'"></div>
+				<div class="h-1.5 rounded-full transition-colors" :class="step >= 3 ? 'bg-emerald-500' : 'bg-slate-200 dark:bg-slate-700'"></div>
 			</div>
 
-			<div class="mb-7 flex items-center justify-between text-xs text-slate-500">
+			<div class="mb-7 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
 				<span><?php esc_html_e( 'Langkah', 'fresh' ); ?> <strong x-text="step"></strong> <?php esc_html_e( 'dari 3', 'fresh' ); ?></span>
-				<span x-text="stepLabel" class="font-medium text-slate-600"></span>
+				<span x-text="stepLabel" class="font-medium text-slate-600 dark:text-slate-300"></span>
 			</div>
 
 			<form @submit.prevent="submit()" novalidate>
@@ -85,13 +85,13 @@ $all_trainings = get_posts(
 
 				<!-- STEP 1: Informasi Pelatihan -->
 				<div x-show="step === 1" x-transition.opacity class="space-y-5">
-					<h3 class="border-b border-slate-200 pb-2.5 text-sm font-bold text-[#164A93]">
+					<h3 class="border-b border-slate-200 pb-2.5 text-sm font-bold text-[#164A93] dark:border-slate-700 dark:text-blue-400">
 						<?php esc_html_e( 'Informasi Pelatihan', 'fresh' ); ?>
 					</h3>
 
 					<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
 						<div>
-							<label for="ms_training_title" class="mb-1.5 block text-xs font-semibold text-[#0A1D37]">
+							<label for="ms_training_title" class="mb-1.5 block text-xs font-semibold text-[#0A1D37] dark:text-slate-200">
 								<?php esc_html_e( 'Judul Pelatihan', 'fresh' ); ?>
 							</label>
 							<input
@@ -101,7 +101,7 @@ $all_trainings = get_posts(
 								x-model="form.training_title"
 								@input="form.training_id = 0"
 								placeholder="<?php esc_attr_e( 'Masukan judul pelatihan', 'fresh' ); ?>"
-								class="w-full rounded-full border border-slate-300 bg-[#F8FAFC] px-4 py-2.5 text-xs text-[#0A1D37] placeholder:text-slate-400 focus:border-[#164A93] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#164A93]/20"
+								class="w-full rounded-full border border-slate-300 bg-[#F8FAFC] px-4 py-2.5 text-xs text-[#0A1D37] placeholder:text-slate-400 focus:border-[#164A93] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#164A93]/20 dark:border-slate-700 dark:bg-[#0B1528] dark:text-white dark:placeholder:text-slate-500 dark:focus:bg-[#0B1528]"
 								:aria-invalid="Boolean(errors.training_title).toString()"
 							>
 							<datalist id="fresh-training-titles">
@@ -109,11 +109,11 @@ $all_trainings = get_posts(
 									<option value="<?php echo esc_attr( $tr->post_title ); ?>"></option>
 								<?php endforeach; ?>
 							</datalist>
-							<p x-show="errors.training_title" x-text="errors.training_title" class="mt-1 text-[11px] text-red-600" role="alert"></p>
+							<p x-show="errors.training_title" x-text="errors.training_title" class="mt-1 text-[11px] text-red-600 dark:text-red-400" role="alert"></p>
 						</div>
 
 						<div>
-							<label for="ms_participant_count" class="mb-1.5 block text-xs font-semibold text-[#0A1D37]">
+							<label for="ms_participant_count" class="mb-1.5 block text-xs font-semibold text-[#0A1D37] dark:text-slate-200">
 								<?php esc_html_e( 'Jumlah Peserta', 'fresh' ); ?>
 							</label>
 							<input
@@ -123,15 +123,15 @@ $all_trainings = get_posts(
 								max="10000"
 								x-model="form.participant_count"
 								placeholder="<?php esc_attr_e( 'Contoh : 10 Peserta', 'fresh' ); ?>"
-								class="w-full rounded-full border border-slate-300 bg-[#F8FAFC] px-4 py-2.5 text-xs text-[#0A1D37] placeholder:text-slate-400 focus:border-[#164A93] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#164A93]/20"
+								class="w-full rounded-full border border-slate-300 bg-[#F8FAFC] px-4 py-2.5 text-xs text-[#0A1D37] placeholder:text-slate-400 focus:border-[#164A93] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#164A93]/20 dark:border-slate-700 dark:bg-[#0B1528] dark:text-white dark:placeholder:text-slate-500 dark:focus:bg-[#0B1528]"
 								:aria-invalid="Boolean(errors.participant_count).toString()"
 							>
-							<p x-show="errors.participant_count" x-text="errors.participant_count" class="mt-1 text-[11px] text-red-600" role="alert"></p>
+							<p x-show="errors.participant_count" x-text="errors.participant_count" class="mt-1 text-[11px] text-red-600 dark:text-red-400" role="alert"></p>
 						</div>
 					</div>
 
 					<div>
-						<label for="ms_company_name" class="mb-1.5 block text-xs font-semibold text-[#0A1D37]">
+						<label for="ms_company_name" class="mb-1.5 block text-xs font-semibold text-[#0A1D37] dark:text-slate-200">
 							<?php esc_html_e( 'Nama Perusahaan', 'fresh' ); ?> <span class="text-red-500">*</span>
 						</label>
 						<input
@@ -139,11 +139,11 @@ $all_trainings = get_posts(
 							type="text"
 							x-model="form.company_name"
 							placeholder="<?php esc_attr_e( 'Masukan nama perusahaan', 'fresh' ); ?>"
-							class="w-full rounded-full border border-slate-300 bg-[#F8FAFC] px-4 py-2.5 text-xs text-[#0A1D37] placeholder:text-slate-400 focus:border-[#164A93] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#164A93]/20"
+							class="w-full rounded-full border border-slate-300 bg-[#F8FAFC] px-4 py-2.5 text-xs text-[#0A1D37] placeholder:text-slate-400 focus:border-[#164A93] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#164A93]/20 dark:border-slate-700 dark:bg-[#0B1528] dark:text-white dark:placeholder:text-slate-500 dark:focus:bg-[#0B1528]"
 							:aria-invalid="Boolean(errors.company_name).toString()"
 							required
 						>
-						<p x-show="errors.company_name" x-text="errors.company_name" class="mt-1 text-[11px] text-red-600" role="alert"></p>
+						<p x-show="errors.company_name" x-text="errors.company_name" class="mt-1 text-[11px] text-red-600 dark:text-red-400" role="alert"></p>
 					</div>
 
 					<div class="flex justify-end pt-3">
@@ -160,12 +160,12 @@ $all_trainings = get_posts(
 
 				<!-- STEP 2: Data Kontak (Interim Flow) -->
 				<div x-show="step === 2" x-cloak x-transition.opacity class="space-y-5">
-					<h3 class="border-b border-slate-200 pb-2.5 text-sm font-bold text-[#164A93]">
+					<h3 class="border-b border-slate-200 pb-2.5 text-sm font-bold text-[#164A93] dark:border-slate-700 dark:text-blue-400">
 						<?php esc_html_e( 'Data Kontak Penanggung Jawab', 'fresh' ); ?>
 					</h3>
 
 					<div>
-						<label for="ms_full_name" class="mb-1.5 block text-xs font-semibold text-[#0A1D37]">
+						<label for="ms_full_name" class="mb-1.5 block text-xs font-semibold text-[#0A1D37] dark:text-slate-200">
 							<?php esc_html_e( 'Nama Lengkap', 'fresh' ); ?> <span class="text-red-500">*</span>
 						</label>
 						<input
@@ -173,16 +173,16 @@ $all_trainings = get_posts(
 							type="text"
 							x-model="form.full_name"
 							placeholder="<?php esc_attr_e( 'Masukkan nama lengkap Anda', 'fresh' ); ?>"
-							class="w-full rounded-full border border-slate-300 bg-[#F8FAFC] px-4 py-2.5 text-xs text-[#0A1D37] placeholder:text-slate-400 focus:border-[#164A93] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#164A93]/20"
+							class="w-full rounded-full border border-slate-300 bg-[#F8FAFC] px-4 py-2.5 text-xs text-[#0A1D37] placeholder:text-slate-400 focus:border-[#164A93] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#164A93]/20 dark:border-slate-700 dark:bg-[#0B1528] dark:text-white dark:placeholder:text-slate-500 dark:focus:bg-[#0B1528]"
 							:aria-invalid="Boolean(errors.full_name).toString()"
 							required
 						>
-						<p x-show="errors.full_name" x-text="errors.full_name" class="mt-1 text-[11px] text-red-600" role="alert"></p>
+						<p x-show="errors.full_name" x-text="errors.full_name" class="mt-1 text-[11px] text-red-600 dark:text-red-400" role="alert"></p>
 					</div>
 
 					<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
 						<div>
-							<label for="ms_email" class="mb-1.5 block text-xs font-semibold text-[#0A1D37]">
+							<label for="ms_email" class="mb-1.5 block text-xs font-semibold text-[#0A1D37] dark:text-slate-200">
 								<?php esc_html_e( 'Email', 'fresh' ); ?> <span class="text-red-500">*</span>
 							</label>
 							<input
@@ -190,15 +190,15 @@ $all_trainings = get_posts(
 								type="email"
 								x-model="form.email"
 								placeholder="<?php esc_attr_e( 'nama@perusahaan.com', 'fresh' ); ?>"
-								class="w-full rounded-full border border-slate-300 bg-[#F8FAFC] px-4 py-2.5 text-xs text-[#0A1D37] placeholder:text-slate-400 focus:border-[#164A93] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#164A93]/20"
+								class="w-full rounded-full border border-slate-300 bg-[#F8FAFC] px-4 py-2.5 text-xs text-[#0A1D37] placeholder:text-slate-400 focus:border-[#164A93] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#164A93]/20 dark:border-slate-700 dark:bg-[#0B1528] dark:text-white dark:placeholder:text-slate-500 dark:focus:bg-[#0B1528]"
 								:aria-invalid="Boolean(errors.email).toString()"
 								required
 							>
-							<p x-show="errors.email" x-text="errors.email" class="mt-1 text-[11px] text-red-600" role="alert"></p>
+							<p x-show="errors.email" x-text="errors.email" class="mt-1 text-[11px] text-red-600 dark:text-red-400" role="alert"></p>
 						</div>
 
 						<div>
-							<label for="ms_phone" class="mb-1.5 block text-xs font-semibold text-[#0A1D37]">
+							<label for="ms_phone" class="mb-1.5 block text-xs font-semibold text-[#0A1D37] dark:text-slate-200">
 								<?php esc_html_e( 'Nomor HP / WhatsApp', 'fresh' ); ?> <span class="text-red-500">*</span>
 							</label>
 							<input
@@ -206,11 +206,11 @@ $all_trainings = get_posts(
 								type="tel"
 								x-model="form.phone"
 								placeholder="<?php esc_attr_e( '0812xxxxxxxx', 'fresh' ); ?>"
-								class="w-full rounded-full border border-slate-300 bg-[#F8FAFC] px-4 py-2.5 text-xs text-[#0A1D37] placeholder:text-slate-400 focus:border-[#164A93] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#164A93]/20"
+								class="w-full rounded-full border border-slate-300 bg-[#F8FAFC] px-4 py-2.5 text-xs text-[#0A1D37] placeholder:text-slate-400 focus:border-[#164A93] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#164A93]/20 dark:border-slate-700 dark:bg-[#0B1528] dark:text-white dark:placeholder:text-slate-500 dark:focus:bg-[#0B1528]"
 								:aria-invalid="Boolean(errors.phone).toString()"
 								required
 							>
-							<p x-show="errors.phone" x-text="errors.phone" class="mt-1 text-[11px] text-red-600" role="alert"></p>
+							<p x-show="errors.phone" x-text="errors.phone" class="mt-1 text-[11px] text-red-600 dark:text-red-400" role="alert"></p>
 						</div>
 					</div>
 
@@ -218,7 +218,7 @@ $all_trainings = get_posts(
 						<button
 							type="button"
 							@click="prevStep()"
-							class="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-xs font-semibold text-[#0A1D37] transition-colors hover:bg-slate-50 cursor-pointer"
+							class="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-xs font-semibold text-[#0A1D37] transition-colors hover:bg-slate-50 cursor-pointer dark:border-slate-700 dark:bg-[#0B1528] dark:text-slate-200 dark:hover:bg-slate-800"
 						>
 							<i data-lucide="chevron-left" class="h-4 w-4" aria-hidden="true"></i>
 							<span><?php esc_html_e( 'Kembali', 'fresh' ); ?></span>
@@ -236,12 +236,12 @@ $all_trainings = get_posts(
 
 				<!-- STEP 3: Konfirmasi & Kirim (Interim Flow) -->
 				<div x-show="step === 3" x-cloak x-transition.opacity class="space-y-5">
-					<h3 class="border-b border-slate-200 pb-2.5 text-sm font-bold text-[#164A93]">
+					<h3 class="border-b border-slate-200 pb-2.5 text-sm font-bold text-[#164A93] dark:border-slate-700 dark:text-blue-400">
 						<?php esc_html_e( 'Pesan & Konfirmasi Pendaftaran', 'fresh' ); ?>
 					</h3>
 
 					<div>
-						<label for="ms_message" class="mb-1.5 block text-xs font-semibold text-[#0A1D37]">
+						<label for="ms_message" class="mb-1.5 block text-xs font-semibold text-[#0A1D37] dark:text-slate-200">
 							<?php esc_html_e( 'Pesan / Catatan Tambahan (Opsional)', 'fresh' ); ?>
 						</label>
 						<textarea
@@ -249,36 +249,36 @@ $all_trainings = get_posts(
 							rows="3"
 							x-model="form.message"
 							placeholder="<?php esc_attr_e( 'Tuliskan preferensi tanggal, lokasi, atau kebutuhan khusus...', 'fresh' ); ?>"
-							class="w-full rounded-2xl border border-slate-300 bg-[#F8FAFC] px-4 py-2.5 text-xs text-[#0A1D37] placeholder:text-slate-400 focus:border-[#164A93] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#164A93]/20"
+							class="w-full rounded-2xl border border-slate-300 bg-[#F8FAFC] px-4 py-2.5 text-xs text-[#0A1D37] placeholder:text-slate-400 focus:border-[#164A93] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#164A93]/20 dark:border-slate-700 dark:bg-[#0B1528] dark:text-white dark:placeholder:text-slate-500 dark:focus:bg-[#0B1528]"
 						></textarea>
 					</div>
 
-					<div class="rounded-xl border border-slate-200 bg-[#F8FAFC] p-4 text-xs">
-						<p class="mb-2 font-bold text-[#0A1D37]"><?php esc_html_e( 'Ringkasan Pendaftaran', 'fresh' ); ?></p>
+					<div class="rounded-xl border border-slate-200 bg-[#F8FAFC] p-4 text-xs dark:border-slate-800 dark:bg-[#0B1528]">
+						<p class="mb-2 font-bold text-[#0A1D37] dark:text-white"><?php esc_html_e( 'Ringkasan Pendaftaran', 'fresh' ); ?></p>
 						<dl class="grid grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-2">
 							<div>
-								<dt class="text-slate-500"><?php esc_html_e( 'Judul Pelatihan', 'fresh' ); ?></dt>
-								<dd class="font-semibold text-[#0A1D37]" x-text="form.training_title || '-'"></dd>
+								<dt class="text-slate-500 dark:text-slate-400"><?php esc_html_e( 'Judul Pelatihan', 'fresh' ); ?></dt>
+								<dd class="font-semibold text-[#0A1D37] dark:text-white" x-text="form.training_title || '-'"></dd>
 							</div>
 							<div>
-								<dt class="text-slate-500"><?php esc_html_e( 'Jumlah Peserta', 'fresh' ); ?></dt>
-								<dd class="font-semibold text-[#0A1D37]" x-text="form.participant_count ? form.participant_count + ' Peserta' : '-'"></dd>
+								<dt class="text-slate-500 dark:text-slate-400"><?php esc_html_e( 'Jumlah Peserta', 'fresh' ); ?></dt>
+								<dd class="font-semibold text-[#0A1D37] dark:text-white" x-text="form.participant_count ? form.participant_count + ' Peserta' : '-'"></dd>
 							</div>
 							<div>
-								<dt class="text-slate-500"><?php esc_html_e( 'Perusahaan', 'fresh' ); ?></dt>
-								<dd class="font-semibold text-[#0A1D37]" x-text="form.company_name || '-'"></dd>
+								<dt class="text-slate-500 dark:text-slate-400"><?php esc_html_e( 'Perusahaan', 'fresh' ); ?></dt>
+								<dd class="font-semibold text-[#0A1D37] dark:text-white" x-text="form.company_name || '-'"></dd>
 							</div>
 							<div>
-								<dt class="text-slate-500"><?php esc_html_e( 'Nama Lengkap', 'fresh' ); ?></dt>
-								<dd class="font-semibold text-[#0A1D37]" x-text="form.full_name || '-'"></dd>
+								<dt class="text-slate-500 dark:text-slate-400"><?php esc_html_e( 'Nama Lengkap', 'fresh' ); ?></dt>
+								<dd class="font-semibold text-[#0A1D37] dark:text-white" x-text="form.full_name || '-'"></dd>
 							</div>
 							<div>
-								<dt class="text-slate-500"><?php esc_html_e( 'Email', 'fresh' ); ?></dt>
-								<dd class="font-semibold text-[#0A1D37]" x-text="form.email || '-'"></dd>
+								<dt class="text-slate-500 dark:text-slate-400"><?php esc_html_e( 'Email', 'fresh' ); ?></dt>
+								<dd class="font-semibold text-[#0A1D37] dark:text-white" x-text="form.email || '-'"></dd>
 							</div>
 							<div>
-								<dt class="text-slate-500"><?php esc_html_e( 'No HP', 'fresh' ); ?></dt>
-								<dd class="font-semibold text-[#0A1D37]" x-text="form.phone || '-'"></dd>
+								<dt class="text-slate-500 dark:text-slate-400"><?php esc_html_e( 'No HP', 'fresh' ); ?></dt>
+								<dd class="font-semibold text-[#0A1D37] dark:text-white" x-text="form.phone || '-'"></dd>
 							</div>
 						</dl>
 					</div>
@@ -288,7 +288,7 @@ $all_trainings = get_posts(
 							type="button"
 							@click="prevStep()"
 							:disabled="submitting"
-							class="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-xs font-semibold text-[#0A1D37] transition-colors hover:bg-slate-50 disabled:opacity-50 cursor-pointer"
+							class="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-xs font-semibold text-[#0A1D37] transition-colors hover:bg-slate-50 disabled:opacity-50 cursor-pointer dark:border-slate-700 dark:bg-[#0B1528] dark:text-slate-200 dark:hover:bg-slate-800"
 						>
 							<i data-lucide="chevron-left" class="h-4 w-4" aria-hidden="true"></i>
 							<span><?php esc_html_e( 'Kembali', 'fresh' ); ?></span>

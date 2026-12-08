@@ -81,7 +81,7 @@ $find_term_name = static function ( $terms, string $slug, string $fallback ): st
 					name="q"
 					value="<?php echo esc_attr( $q ); ?>"
 					placeholder="<?php esc_attr_e( 'Cari pelatihan atau kompetensi...', 'fresh' ); ?>"
-					class="h-11 w-full rounded-full border border-slate-200 bg-white pl-11 pr-5 text-sm text-[#0A1D37] placeholder:text-slate-400 shadow-xs focus:border-[#164A93] focus:outline-none focus:ring-2 focus:ring-[#164A93]/20"
+					class="h-11 w-full rounded-full border border-slate-200 bg-white pl-11 pr-5 text-sm text-[#0A1D37] placeholder:text-slate-400 shadow-xs focus:border-[#164A93] focus:outline-none focus:ring-2 focus:ring-[#164A93]/20 dark:border-slate-700 dark:bg-[#0F1E36] dark:text-white dark:placeholder:text-slate-400"
 				>
 			</div>
 			<button
@@ -134,23 +134,23 @@ $find_term_name = static function ( $terms, string $slug, string $fallback ): st
 						type="button"
 						@click="toggleDropdown('<?php echo esc_attr( $key ); ?>')"
 						:aria-expanded="(openDropdown === '<?php echo esc_attr( $key ); ?>').toString()"
-						class="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer <?php echo $dd['active'] ? 'border-[#164A93] bg-[#164A93]/10 text-[#164A93]' : 'border-slate-300 bg-transparent text-[#0A1D37] hover:border-slate-400'; ?>"
+						class="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer <?php echo $dd['active'] ? 'border-[#164A93] bg-[#164A93]/10 text-[#164A93] dark:border-blue-500 dark:bg-blue-500/20 dark:text-blue-300' : 'border-slate-300 bg-transparent text-[#0A1D37] hover:border-slate-400 dark:border-slate-700 dark:text-slate-200 dark:hover:border-slate-500'; ?>"
 					>
 						<span><?php echo esc_html( $dd['label'] ); ?></span>
-						<i data-lucide="chevron-down" class="h-3.5 w-3.5 text-slate-500" aria-hidden="true"></i>
+						<i data-lucide="chevron-down" class="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true"></i>
 					</button>
 
 					<div
 						x-show="openDropdown === '<?php echo esc_attr( $key ); ?>'"
 						x-cloak
 						x-transition
-						class="absolute left-0 z-30 mt-1.5 min-w-[190px] rounded-xl border border-slate-200 bg-white py-1.5 shadow-lg"
+						class="absolute left-0 z-30 mt-1.5 min-w-[190px] rounded-xl border border-slate-200 bg-white py-1.5 shadow-lg dark:border-slate-700 dark:bg-[#0F1E36]"
 						role="menu"
 					>
 						<button
 							type="button"
 							@click="selectOption('<?php echo esc_attr( $key ); ?>', '')"
-							class="flex w-full items-center justify-between px-4 py-2 text-left text-xs hover:bg-slate-50 <?php echo ! $dd['active'] ? 'font-semibold text-[#164A93]' : 'text-slate-700'; ?>"
+							class="flex w-full items-center justify-between px-4 py-2 text-left text-xs hover:bg-slate-50 dark:hover:bg-slate-800 <?php echo ! $dd['active'] ? 'font-semibold text-[#164A93] dark:text-blue-400' : 'text-slate-700 dark:text-slate-200'; ?>"
 							role="menuitem"
 						>
 							<span><?php echo esc_html( $dd['all'] ); ?></span>
@@ -159,7 +159,7 @@ $find_term_name = static function ( $terms, string $slug, string $fallback ): st
 							<button
 								type="button"
 								@click="selectOption('<?php echo esc_attr( $key ); ?>', '<?php echo esc_js( $opt['value'] ); ?>')"
-								class="flex w-full items-center justify-between px-4 py-2 text-left text-xs hover:bg-slate-50 <?php echo ( ${$key} === $opt['value'] ) ? 'font-semibold text-[#164A93]' : 'text-slate-700'; ?>"
+								class="flex w-full items-center justify-between px-4 py-2 text-left text-xs hover:bg-slate-50 dark:hover:bg-slate-800 <?php echo ( ${$key} === $opt['value'] ) ? 'font-semibold text-[#164A93] dark:text-blue-400' : 'text-slate-700 dark:text-slate-200'; ?>"
 								role="menuitem"
 							>
 								<span><?php echo esc_html( $opt['label'] ); ?></span>
@@ -175,24 +175,24 @@ $find_term_name = static function ( $terms, string $slug, string $fallback ): st
 					type="button"
 					@click="toggleDropdown('urutkan')"
 					:aria-expanded="(openDropdown === 'urutkan').toString()"
-					class="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer <?php echo 'terbaru' !== $urutkan ? 'border-[#164A93] bg-[#164A93]/10 text-[#164A93]' : 'border-slate-300 bg-transparent text-[#0A1D37] hover:border-slate-400'; ?>"
+					class="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer <?php echo 'terbaru' !== $urutkan ? 'border-[#164A93] bg-[#164A93]/10 text-[#164A93] dark:border-blue-500 dark:bg-blue-500/20 dark:text-blue-300' : 'border-slate-300 bg-transparent text-[#0A1D37] hover:border-slate-400 dark:border-slate-700 dark:text-slate-200 dark:hover:border-slate-500'; ?>"
 				>
 					<span><?php echo esc_html( 'terbaru' === $urutkan ? __( 'Urutkan', 'fresh' ) : ( $sort_options[ $urutkan ] ?? __( 'Urutkan', 'fresh' ) ) ); ?></span>
-					<i data-lucide="chevron-down" class="h-3.5 w-3.5 text-slate-500" aria-hidden="true"></i>
+					<i data-lucide="chevron-down" class="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true"></i>
 				</button>
 
 				<div
 					x-show="openDropdown === 'urutkan'"
 					x-cloak
 					x-transition
-					class="absolute left-0 z-30 mt-1.5 min-w-[170px] rounded-xl border border-slate-200 bg-white py-1.5 shadow-lg"
+					class="absolute left-0 z-30 mt-1.5 min-w-[170px] rounded-xl border border-slate-200 bg-white py-1.5 shadow-lg dark:border-slate-700 dark:bg-[#0F1E36]"
 					role="menu"
 				>
 					<?php foreach ( $sort_options as $val => $label ) : ?>
 						<button
 							type="button"
 							@click="selectOption('urutkan', '<?php echo esc_js( $val ); ?>')"
-							class="flex w-full items-center justify-between px-4 py-2 text-left text-xs hover:bg-slate-50 <?php echo ( $urutkan === $val ) ? 'font-semibold text-[#164A93]' : 'text-slate-700'; ?>"
+							class="flex w-full items-center justify-between px-4 py-2 text-left text-xs hover:bg-slate-50 dark:hover:bg-slate-800 <?php echo ( $urutkan === $val ) ? 'font-semibold text-[#164A93] dark:text-blue-400' : 'text-slate-700 dark:text-slate-200'; ?>"
 							role="menuitem"
 						>
 							<span><?php echo esc_html( $label ); ?></span>

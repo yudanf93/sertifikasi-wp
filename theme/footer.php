@@ -12,16 +12,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 $archive_url = fresh_get_archive_url();
 $pendaftaran = fresh_get_registration_url();
 ?>
-<footer class="bg-[#0A1D37] text-white">
+<footer class="bg-[#0A1D37] text-white dark:bg-[#050E1D]">
 	<div class="mx-auto max-w-[1200px] px-4 pt-14 pb-8 sm:px-6 lg:px-8">
 		<div class="grid grid-cols-1 gap-10 md:grid-cols-12">
 			<!-- Company Info & Certifications -->
 			<div class="md:col-span-6">
 				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="inline-block mb-5">
 					<img
-						src="<?php echo esc_url( FRESH_THEME_URI . '/assets/images/logo-white.svg' ); ?>"
+						src="<?php echo esc_url( FRESH_THEME_URI . '/assets/images/logo.svg' ); ?>"
 						alt="Fresh Consultant"
-						class="h-10 w-auto"
+						class="h-10 w-auto brightness-0 invert"
 						width="150"
 						height="40"
 					>

@@ -96,7 +96,7 @@ $schedules_map = function_exists( 'fresh_core_get_upcoming_schedules_batch' )
 
 	<?php if ( $show_cert ) : ?>
 		<section id="sertifikasi" class="mx-auto max-w-[1200px] px-4 pt-6 pb-14 sm:px-6 lg:px-8">
-			<h2 data-word-reveal class="mb-6 text-2xl font-bold text-[#0A1D37] sm:text-3xl">
+			<h2 data-word-reveal class="mb-6 text-2xl font-bold text-[#0A1D37] sm:text-3xl dark:text-white">
 				<?php esc_html_e( 'Sertifikasi', 'fresh' ); ?>
 			</h2>
 
@@ -129,11 +129,11 @@ $schedules_map = function_exists( 'fresh_core_get_upcoming_schedules_batch' )
 				);
 				?>
 			<?php else : ?>
-				<div class="rounded-2xl border border-slate-200 bg-white p-10 text-center">
-					<p class="mb-2 text-base font-semibold text-[#0A1D37]">
+				<div class="rounded-2xl border border-slate-200 bg-white p-10 text-center dark:border-slate-800 dark:bg-[#0F1E36]">
+					<p class="mb-2 text-base font-semibold text-[#0A1D37] dark:text-white">
 						<?php esc_html_e( 'Program pelatihan sertifikasi tidak ditemukan.', 'fresh' ); ?>
 					</p>
-					<p class="mb-5 text-sm text-slate-500">
+					<p class="mb-5 text-sm text-slate-500 dark:text-slate-400">
 						<?php esc_html_e( 'Coba ubah kata kunci pencarian atau reset filter yang aktif.', 'fresh' ); ?>
 					</p>
 					<a href="<?php echo esc_url( fresh_get_archive_url() ); ?>" class="inline-flex items-center rounded-full bg-[#164A93] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#113A75]">
@@ -145,9 +145,9 @@ $schedules_map = function_exists( 'fresh_core_get_upcoming_schedules_batch' )
 	<?php endif; ?>
 
 	<?php if ( $show_non_cert ) : ?>
-		<section id="non-sertifikasi" class="bg-[#DCE3EE] py-14">
+		<section id="non-sertifikasi" class="bg-[#DCE3EE] py-14 dark:bg-[#0B172B]">
 			<div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-				<h2 data-word-reveal class="mb-6 text-2xl font-bold text-[#0A1D37] sm:text-3xl">
+				<h2 data-word-reveal class="mb-6 text-2xl font-bold text-[#0A1D37] sm:text-3xl dark:text-white">
 					<?php esc_html_e( 'Non Sertifikasi', 'fresh' ); ?>
 				</h2>
 
@@ -180,11 +180,11 @@ $schedules_map = function_exists( 'fresh_core_get_upcoming_schedules_batch' )
 					);
 					?>
 				<?php else : ?>
-					<div class="rounded-2xl border border-slate-200 bg-white p-10 text-center">
-						<p class="mb-2 text-base font-semibold text-[#0A1D37]">
+					<div class="rounded-2xl border border-slate-200 bg-white p-10 text-center dark:border-slate-800 dark:bg-[#0F1E36]">
+						<p class="mb-2 text-base font-semibold text-[#0A1D37] dark:text-white">
 							<?php esc_html_e( 'Program pelatihan non sertifikasi tidak ditemukan.', 'fresh' ); ?>
 						</p>
-						<p class="mb-5 text-sm text-slate-500">
+						<p class="mb-5 text-sm text-slate-500 dark:text-slate-400">
 							<?php esc_html_e( 'Coba ubah kata kunci pencarian atau reset filter yang aktif.', 'fresh' ); ?>
 						</p>
 						<a href="<?php echo esc_url( fresh_get_archive_url() ); ?>" class="inline-flex items-center rounded-full bg-[#164A93] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#113A75]">

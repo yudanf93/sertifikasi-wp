@@ -46,7 +46,7 @@ $build_url = static function ( int $page ) use ( $page_param, $section_anchor ):
 			<i data-lucide="chevron-left" class="h-4 w-4" aria-hidden="true"></i>
 		</a>
 	<?php else : ?>
-		<span class="flex h-9 w-9 items-center justify-center rounded-full bg-slate-200 text-slate-400 cursor-not-allowed" aria-disabled="true">
+		<span class="flex h-9 w-9 items-center justify-center rounded-full bg-slate-200 text-slate-400 cursor-not-allowed dark:bg-slate-800 dark:text-slate-600" aria-disabled="true">
 			<i data-lucide="chevron-left" class="h-4 w-4" aria-hidden="true"></i>
 		</span>
 	<?php endif; ?>
@@ -62,7 +62,7 @@ $build_url = static function ( int $page ) use ( $page_param, $section_anchor ):
 		<?php else : ?>
 			<a
 				href="<?php echo esc_url( $build_url( $i ) ); ?>"
-				class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-xs font-medium text-slate-600 transition-colors hover:border-[#164A93] hover:text-[#164A93]"
+				class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-xs font-medium text-slate-600 transition-colors hover:border-[#164A93] hover:text-[#164A93] dark:border-slate-700 dark:bg-[#0F1E36] dark:text-slate-300 dark:hover:border-blue-400 dark:hover:text-blue-400"
 			>
 				<?php echo (int) $i; ?>
 			</a>
@@ -78,7 +78,7 @@ $build_url = static function ( int $page ) use ( $page_param, $section_anchor ):
 			<i data-lucide="chevron-right" class="h-4 w-4" aria-hidden="true"></i>
 		</a>
 	<?php else : ?>
-		<span class="flex h-9 w-9 items-center justify-center rounded-full bg-slate-200 text-slate-400 cursor-not-allowed" aria-disabled="true">
+		<span class="flex h-9 w-9 items-center justify-center rounded-full bg-slate-200 text-slate-400 cursor-not-allowed dark:bg-slate-800 dark:text-slate-600" aria-disabled="true">
 			<i data-lucide="chevron-right" class="h-4 w-4" aria-hidden="true"></i>
 		</span>
 	<?php endif; ?>

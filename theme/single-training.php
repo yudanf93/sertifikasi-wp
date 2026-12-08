@@ -81,13 +81,13 @@ while ( have_posts() ) :
 		<section class="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
 			<div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
 				<div class="lg:col-span-7">
-					<h1 data-word-reveal data-hero-reveal class="mb-5 text-2xl font-bold leading-snug text-[#0A1D37] sm:text-4xl sm:leading-tight">
+					<h1 data-word-reveal data-hero-reveal class="mb-5 text-2xl font-bold leading-snug text-[#0A1D37] sm:text-4xl sm:leading-tight dark:text-white">
 						<?php the_title(); ?>
 					</h1>
 
 					<?php if ( ! empty( $meta['certification_note'] ) ) : ?>
-						<div class="mb-6 inline-flex items-center gap-2.5 rounded-lg bg-[#E2E8F0]/80 px-4 py-2.5 text-xs font-medium text-[#0A1D37] sm:text-sm">
-							<i data-lucide="check-circle-2" class="h-4 w-4 shrink-0 text-[#164A93]" aria-hidden="true"></i>
+						<div class="mb-6 inline-flex items-center gap-2.5 rounded-lg bg-[#E2E8F0]/80 px-4 py-2.5 text-xs font-medium text-[#0A1D37] sm:text-sm dark:bg-slate-800/90 dark:text-slate-200">
+							<i data-lucide="check-circle-2" class="h-4 w-4 shrink-0 text-[#164A93] dark:text-blue-400" aria-hidden="true"></i>
 							<span><?php echo esc_html( $meta['certification_note'] ); ?></span>
 						</div>
 					<?php endif; ?>
@@ -103,7 +103,7 @@ while ( have_posts() ) :
 				</div>
 
 				<div class="lg:col-span-5">
-					<div class="overflow-hidden rounded-2xl bg-white shadow-sm">
+					<div class="overflow-hidden rounded-2xl bg-white shadow-sm dark:bg-[#0F1E36]">
 						<img
 							src="<?php echo esc_url( $thumb_url ); ?>"
 							alt="<?php echo esc_attr( get_the_title() ); ?>"
@@ -115,19 +115,19 @@ while ( have_posts() ) :
 		</section>
 
 		<!-- Quick Metadata Strip -->
-		<section class="bg-[#DCE3EE]/70 py-5">
-			<div class="mx-auto grid max-w-[1200px] grid-cols-1 divide-y divide-slate-300/70 px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-6 lg:px-8">
+		<section class="bg-[#DCE3EE]/70 py-5 dark:bg-[#0B172B]">
+			<div class="mx-auto grid max-w-[1200px] grid-cols-1 divide-y divide-slate-300/70 px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-6 lg:px-8 dark:divide-slate-800">
 				<div class="flex flex-col items-center justify-center py-2 text-center">
-					<i data-lucide="calendar" class="mb-1.5 h-5 w-5 text-[#0A1D37]" aria-hidden="true"></i>
-					<span class="text-xs font-medium text-[#0A1D37] sm:text-sm"><?php echo esc_html( $date_strip ); ?></span>
+					<i data-lucide="calendar" class="mb-1.5 h-5 w-5 text-[#0A1D37] dark:text-blue-400" aria-hidden="true"></i>
+					<span class="text-xs font-medium text-[#0A1D37] sm:text-sm dark:text-slate-100"><?php echo esc_html( $date_strip ); ?></span>
 				</div>
 				<div class="flex flex-col items-center justify-center py-2 text-center">
-					<i data-lucide="monitor" class="mb-1.5 h-5 w-5 text-[#0A1D37]" aria-hidden="true"></i>
-					<span class="text-xs font-medium text-[#0A1D37] sm:text-sm"><?php echo esc_html( $delivery_strip ); ?></span>
+					<i data-lucide="monitor" class="mb-1.5 h-5 w-5 text-[#0A1D37] dark:text-blue-400" aria-hidden="true"></i>
+					<span class="text-xs font-medium text-[#0A1D37] sm:text-sm dark:text-slate-100"><?php echo esc_html( $delivery_strip ); ?></span>
 				</div>
 				<div class="flex flex-col items-center justify-center py-2 text-center">
-					<i data-lucide="map-pin" class="mb-1.5 h-5 w-5 text-[#0A1D37]" aria-hidden="true"></i>
-					<span class="text-xs font-medium text-[#0A1D37] sm:text-sm"><?php echo esc_html( $location_strip ); ?></span>
+					<i data-lucide="map-pin" class="mb-1.5 h-5 w-5 text-[#0A1D37] dark:text-blue-400" aria-hidden="true"></i>
+					<span class="text-xs font-medium text-[#0A1D37] sm:text-sm dark:text-slate-100"><?php echo esc_html( $location_strip ); ?></span>
 				</div>
 			</div>
 		</section>
@@ -136,7 +136,7 @@ while ( have_posts() ) :
 		<nav
 			x-data="{ activeTab: 'overview' }"
 			aria-label="<?php esc_attr_e( 'Navigasi Bagian Pelatihan', 'fresh' ); ?>"
-			class="sticky top-0 z-30 border-b border-slate-200 bg-[#F3F5F8]/95 backdrop-blur"
+			class="sticky top-0 z-30 border-b border-slate-200 bg-[#F3F5F8]/95 backdrop-blur dark:border-slate-800 dark:bg-[#071121]/95"
 		>
 			<div class="mx-auto flex max-w-[1200px] items-center gap-6 overflow-x-auto px-4 sm:px-6 lg:px-8">
 				<?php
@@ -153,7 +153,7 @@ while ( have_posts() ) :
 					<a
 						href="#<?php echo esc_attr( $tab_id ); ?>"
 						@click="activeTab = '<?php echo esc_attr( $tab_id ); ?>'"
-						:class="activeTab === '<?php echo esc_attr( $tab_id ); ?>' ? 'border-[#164A93] text-[#164A93] font-semibold' : 'border-transparent text-slate-600 hover:text-[#0A1D37]'"
+						:class="activeTab === '<?php echo esc_attr( $tab_id ); ?>' ? 'border-[#164A93] text-[#164A93] dark:border-blue-400 dark:text-blue-400 font-semibold' : 'border-transparent text-slate-600 hover:text-[#0A1D37] dark:text-slate-400 dark:hover:text-white'"
 						class="shrink-0 border-b-2 py-3.5 text-xs transition-colors sm:text-sm"
 					>
 						<?php echo esc_html( $tab_label ); ?>
@@ -169,17 +169,17 @@ while ( have_posts() ) :
 				<div class="space-y-10 lg:col-span-8">
 					<!-- Overview -->
 					<div id="overview" class="fresh-section-anchor">
-						<h2 data-word-reveal class="mb-4 text-xl font-bold text-[#0A1D37] sm:text-2xl">
+						<h2 data-word-reveal class="mb-4 text-xl font-bold text-[#0A1D37] sm:text-2xl dark:text-white">
 							<?php esc_html_e( 'Tentang Pelatihan', 'fresh' ); ?>
 						</h2>
-						<div class="prose prose-slate max-w-none text-sm leading-relaxed text-slate-700">
+						<div class="prose prose-slate max-w-none text-sm leading-relaxed text-slate-700 dark:prose-invert dark:text-slate-300">
 							<?php the_content(); ?>
 						</div>
 					</div>
 
 					<!-- Kurikulum -->
 					<div id="kurikulum" class="fresh-section-anchor">
-						<h2 data-word-reveal class="mb-4 text-xl font-bold text-[#0A1D37] sm:text-2xl">
+						<h2 data-word-reveal class="mb-4 text-xl font-bold text-[#0A1D37] sm:text-2xl dark:text-white">
 							<?php esc_html_e( 'Modul yang Dipelajari', 'fresh' ); ?>
 						</h2>
 						<?php
@@ -194,13 +194,13 @@ while ( have_posts() ) :
 					<!-- Persyaratan -->
 					<?php if ( ! empty( $meta['requirements'] ) ) : ?>
 						<div id="persyaratan" class="fresh-section-anchor">
-							<h2 data-word-reveal class="mb-4 text-xl font-bold text-[#0A1D37] sm:text-2xl">
+							<h2 data-word-reveal class="mb-4 text-xl font-bold text-[#0A1D37] sm:text-2xl dark:text-white">
 								<?php esc_html_e( 'Persyaratan Peserta', 'fresh' ); ?>
 							</h2>
-							<ul class="divide-y divide-slate-200/70 overflow-hidden rounded-xl border border-slate-200/80 bg-[#E9EDF4]/55">
+							<ul class="divide-y divide-slate-200/70 overflow-hidden rounded-xl border border-slate-200/80 bg-[#E9EDF4]/55 dark:divide-slate-800 dark:border-slate-800 dark:bg-[#0F1E36]">
 								<?php foreach ( $meta['requirements'] as $req ) : ?>
-									<li class="flex items-start gap-3 px-5 py-3 text-xs text-slate-700 sm:text-sm">
-										<i data-lucide="check-circle-2" class="mt-0.5 h-4 w-4 shrink-0 text-slate-500" aria-hidden="true"></i>
+									<li class="flex items-start gap-3 px-5 py-3 text-xs text-slate-700 sm:text-sm dark:text-slate-300">
+										<i data-lucide="check-circle-2" class="mt-0.5 h-4 w-4 shrink-0 text-slate-500 dark:text-blue-400" aria-hidden="true"></i>
 										<span><?php echo esc_html( $req ); ?></span>
 									</li>
 								<?php endforeach; ?>
@@ -211,13 +211,13 @@ while ( have_posts() ) :
 					<!-- Fasilitas -->
 					<?php if ( ! empty( $meta['facilities'] ) ) : ?>
 						<div id="fasilitas" class="fresh-section-anchor">
-							<h2 data-word-reveal class="mb-4 text-xl font-bold text-[#0A1D37] sm:text-2xl">
+							<h2 data-word-reveal class="mb-4 text-xl font-bold text-[#0A1D37] sm:text-2xl dark:text-white">
 								<?php esc_html_e( 'Fasilitas', 'fresh' ); ?>
 							</h2>
-							<ul class="divide-y divide-slate-200/70 overflow-hidden rounded-xl border border-slate-200/80 bg-[#E9EDF4]/55">
+							<ul class="divide-y divide-slate-200/70 overflow-hidden rounded-xl border border-slate-200/80 bg-[#E9EDF4]/55 dark:divide-slate-800 dark:border-slate-800 dark:bg-[#0F1E36]">
 								<?php foreach ( $meta['facilities'] as $fac ) : ?>
-									<li class="flex items-start gap-3 px-5 py-3 text-xs text-slate-700 sm:text-sm">
-										<i data-lucide="check-circle-2" class="mt-0.5 h-4 w-4 shrink-0 text-slate-500" aria-hidden="true"></i>
+									<li class="flex items-start gap-3 px-5 py-3 text-xs text-slate-700 sm:text-sm dark:text-slate-300">
+										<i data-lucide="check-circle-2" class="mt-0.5 h-4 w-4 shrink-0 text-slate-500 dark:text-blue-400" aria-hidden="true"></i>
 										<span><?php echo esc_html( $fac ); ?></span>
 									</li>
 								<?php endforeach; ?>
@@ -228,13 +228,13 @@ while ( have_posts() ) :
 					<!-- Training Method -->
 					<?php if ( ! empty( $meta['training_methods'] ) ) : ?>
 						<div id="training-method" class="fresh-section-anchor">
-							<h2 data-word-reveal class="mb-4 text-xl font-bold text-[#0A1D37] sm:text-2xl">
+							<h2 data-word-reveal class="mb-4 text-xl font-bold text-[#0A1D37] sm:text-2xl dark:text-white">
 								<?php esc_html_e( 'Training Method', 'fresh' ); ?>
 							</h2>
-							<ul class="divide-y divide-slate-200/70 overflow-hidden rounded-xl border border-slate-200/80 bg-[#E9EDF4]/55">
+							<ul class="divide-y divide-slate-200/70 overflow-hidden rounded-xl border border-slate-200/80 bg-[#E9EDF4]/55 dark:divide-slate-800 dark:border-slate-800 dark:bg-[#0F1E36]">
 								<?php foreach ( $meta['training_methods'] as $method ) : ?>
-									<li class="flex items-start gap-3 px-5 py-3 text-xs text-slate-700 sm:text-sm">
-										<i data-lucide="check-circle-2" class="mt-0.5 h-4 w-4 shrink-0 text-slate-500" aria-hidden="true"></i>
+									<li class="flex items-start gap-3 px-5 py-3 text-xs text-slate-700 sm:text-sm dark:text-slate-300">
+										<i data-lucide="check-circle-2" class="mt-0.5 h-4 w-4 shrink-0 text-slate-500 dark:text-blue-400" aria-hidden="true"></i>
 										<span><?php echo esc_html( $method ); ?></span>
 									</li>
 								<?php endforeach; ?>
@@ -244,7 +244,7 @@ while ( have_posts() ) :
 
 					<!-- Jadwal -->
 					<div id="jadwal" class="fresh-section-anchor">
-						<h2 data-word-reveal class="mb-4 text-xl font-bold text-[#0A1D37] sm:text-2xl">
+						<h2 data-word-reveal class="mb-4 text-xl font-bold text-[#0A1D37] sm:text-2xl dark:text-white">
 							<?php esc_html_e( 'Jadwal Pelatihan Tersedia', 'fresh' ); ?>
 						</h2>
 						<?php
@@ -278,7 +278,7 @@ while ( have_posts() ) :
 		<!-- Related Trainings -->
 		<?php if ( $related_query->have_posts() ) : ?>
 			<section class="mx-auto max-w-[1200px] px-4 pt-4 pb-16 sm:px-6 lg:px-8">
-				<h2 data-word-reveal class="mb-6 text-xl font-bold text-[#0A1D37] sm:text-2xl">
+				<h2 data-word-reveal class="mb-6 text-xl font-bold text-[#0A1D37] sm:text-2xl dark:text-white">
 					<?php esc_html_e( 'Pelatihan yang Mungkin Anda Butuhkan', 'fresh' ); ?>
 				</h2>
 				<div data-card-grid class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
