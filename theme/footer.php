@@ -34,28 +34,34 @@ $pendaftaran = fresh_get_registration_url();
 				<div class="flex flex-wrap items-start gap-6">
 					<div>
 						<p class="text-[11px] font-medium text-slate-300 mb-2"><?php esc_html_e('Terdaftar di', 'fresh'); ?></p>
-						<img
-							src="<?php echo esc_url(FRESH_THEME_URI . '/assets/images/badge-alpk3.svg'); ?>"
-							alt="ALPK3 Indonesia"
-							class="h-9 w-auto rounded bg-white p-1"
-							width="90"
-							height="36">
+						<div class="inline-flex h-11 items-center justify-center rounded-full bg-white px-4 py-1.5">
+							<img
+								src="<?php echo esc_url(FRESH_THEME_URI . '/assets/images/badge-alpk3.png'); ?>"
+								alt="ALPK3 Indonesia"
+								class="h-7 w-auto object-contain"
+								width="100"
+								height="28">
+						</div>
 					</div>
 					<div>
 						<p class="text-[11px] font-medium text-slate-300 mb-2"><?php esc_html_e('Tersertifikasi', 'fresh'); ?></p>
-						<div class="flex items-center gap-2">
-							<img
-								src="<?php echo esc_url(FRESH_THEME_URI . '/assets/images/badge-iso-9001.svg'); ?>"
-								alt="ISO 9001:2015"
-								class="h-9 w-auto rounded bg-white p-1"
-								width="40"
-								height="36">
-							<img
-								src="<?php echo esc_url(FRESH_THEME_URI . '/assets/images/badge-iso-45001.svg'); ?>"
-								alt="ISO 45001:2018"
-								class="h-9 w-auto rounded bg-white p-1"
-								width="40"
-								height="36">
+						<div class="flex items-center gap-2.5">
+							<div class="flex h-11 w-11 items-center justify-center rounded-full bg-white p-1.5">
+								<img
+									src="<?php echo esc_url(FRESH_THEME_URI . '/assets/images/badge-iso-9001.png'); ?>"
+									alt="ISO 9001:2015"
+									class="h-full w-full object-contain"
+									width="32"
+									height="32">
+							</div>
+							<div class="flex h-11 w-11 items-center justify-center rounded-full bg-white p-1.5">
+								<img
+									src="<?php echo esc_url(FRESH_THEME_URI . '/assets/images/badge-iso-45001.png'); ?>"
+									alt="ISO 45001:2018"
+									class="h-full w-full object-contain"
+									width="32"
+									height="32">
+							</div>
 						</div>
 					</div>
 				</div>
